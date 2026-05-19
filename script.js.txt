@@ -1,0 +1,56 @@
+// 1. GERENCIADOR DA VINHETA DE ABERTURA
+window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+        const vinheta = document.getElementById('vinheta');
+        const conteudo = document.getElementById('site-conteudo');
+        
+        vinheta.classList.add('fade-out'); // Desfaz a tela preta suavemente
+        conteudo.classList.remove('hidden'); // Revela o site
+        
+        setTimeout(() => vinheta.remove(), 1000); // Remove o elemento da tela
+    }, 3000); // Exibe a abertura por 3 segundos
+});
+
+// 2. SISTEMA DO CARRINHO DE COMPRAS
+let carrinho = [];
+
+function toggleCarrinho() {
+    const carrinhoAbas = document.getElementById('carrinho-lateral');
+    carrinhoAbas.classList.toggle('carrinho-aberto');
+}
+
+function adicionarAoCarrinho(nome, preco) {
+    carrinho.push({ nome, preco });
+    atualizarInterfaceCarrinho();
+}
+
+function atualizarInterfaceCarrinho() {
+    document.getElementById('contador-cart').innerText = carrinho.length;
+    
+    const containerItens = document.getElementById('itens-carrinho');
+    containerItens.innerHTML = '';
+    
+    let total = 0;
+    carrinho.forEach(item => {
+        total += item.preco;
+        containerItens.innerHTML += `
+            <div class="item-no-carrinho">
+                <span>${item.nome}</span>
+                <strong>R$ ${item.preco.toFixed(2)}</strong>
+            </div>
+        `;
+    });
+    
+    document.getElementById('valor-total').innerText = total.toFixed(2).replace('.', ',');
+}
+
+function finalizarCompra() {
+    if(carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+        return;
+    }
+    alert("Show! Compra simulada com sucesso!");
+    carrinho = [];
+    atualizarInterfaceCarrinho();
+    toggleCarrinho();
+}

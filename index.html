@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FantásticoTech - O Show da Informática</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. TELA DE ABERTURA ANIMADA (VINEHTA) -->
+    <div id="vinheta">
+        <div class="esfera-fantastica"></div>
+        <h1 class="titulo-vinheta">FANTÁSTICO</h1>
+    </div>
+
+    <!-- CONTÉUDO PRINCIPAL (Fica escondido até a animação acabar) -->
+    <div id="site-conteudo" class="hidden">
+        
+        <!-- Cabeçalho -->
+        <header class="fantastico-header">
+            <div class="logo">FANTÁSTICO<span>TECH</span></div>
+            <p>O Show da Informática na Sua Tela</p>
+            <button id="btn-ver-carrinho" onclick="toggleCarrinho()">🛒 Carrinho (<span id="contador-cart">0</span>)</button>
+        </header>
+
+        <!-- Banner Principal -->
+        <section class="banner">
+            <h2>Destaque da Semana</h2>
+            <p>Tecnologia avançada com o som do futuro.</p>
+        </section>
+
+        <!-- Grade de Produtos -->
+        <main class="container">
+            <div class="product-grid">
+                
+                <!-- Produto 1: Fone de Ouvido -->
+                <div class="card">
+                    <div class="card-badge">Novo</div>
+                    <img src="https://unsplash.com" alt="Fone de Ouvido Premium">
+                    <h3>Fone Ultra Sound Pro</h3>
+                    <p>Cancelamento de ruído ativo e bateria de 40 horas.</p>
+                    <div class="price">R$ 299,90</div>
+                    <button class="btn-buy" onclick="adicionarAoCarrinho('Fone Ultra Sound Pro', 299.90)">Adicionar ao Carrinho</button>
+                </div>
+
+                <!-- Produto 2: Teclado -->
+                <div class="card">
+                    <img src="https://unsplash.com" alt="Teclado Mecânico RGB">
+                    <h3>Teclado Mecânico RGB</h3>
+                    <p>Switches rápidos e iluminação customizável estilo show.</p>
+                    <div class="price">R$ 199,90</div>
+                    <button class="btn-buy" onclick="adicionarAoCarrinho('Teclado Mecânico RGB', 199.90)">Adicionar ao Carrinho</button>
+                </div>
+
+                <!-- Produto 3: Mouse -->
+                <div class="card">
+                    <img src="https://unsplash.com" alt="Mouse Gamer">
+                    <h3>Mouse Cyber Glide</h3>
+                    <p>Alta precisão com sensor de 16000 DPI.</p>
+                    <div class="price">R$ 129,90</div>
+                    <button class="btn-buy" onclick="adicionarAoCarrinho('Mouse Cyber Glide', 129.90)">Adicionar ao Carrinho</button>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- 2. LATERAL DO CARRINHO DE COMPRAS -->
+        <div id="carrinho-lateral" class="carrinho-fechado">
+            <div class="carrinho-header">
+                <h2>Seu Carrinho</h2>
+                <button onclick="toggleCarrinho()" class="btn-fechar">X</button>
+            </div>
+            <div id="itens-carrinho">
+                <!-- Itens entram aqui via JavaScript -->
+            </div>
+            <div class="carrinho-total">
+                <h3>Total: R$ <span id="valor-total">0,00</span></h3>
+                <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 FantásticoTech - Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <!-- Script de Funcionamento -->
+    <script src="script.js"></script>
+</body>
+</html>
